@@ -1,5 +1,25 @@
 ---
-
+import CardUsuario from "./components/CardUsuario.astro";
+const url = "https://randomuser.me/api/?results=12";
+const response = await fetch(url);
+const data = await response.json();
+const usuarios = data.results;
+interface Usuario {
+	name: {
+		first: string;
+		last: string;
+	};
+	email: string;
+	location: {
+		country: string;
+	};
+	picture: {
+		large: string;
+	};
+	registered: {
+		age: number;
+	};
+}
 ---
 
 <html lang="en">
@@ -9,9 +29,34 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title> Api y renderizado </title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>Listado de usuarios</h1>
+
+		<div class="contenedor-grid">
+			{
+				usuarios.map((usuario: Usuario) => (
+					<CardUsuario 
+						nombre={usuario.name.first}
+						apellido={usuario.name.last}
+						email={usuario.email}
+						pais={usuario.location.country}
+						foto={usuario.picture.large}
+						edad={usuario.registered.age} 
+					/>
+				))
+ 			}
+		</div>
+
 	</body>
 </html>
+
+<style>
+	.contenedor-grid{
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 20px;
+		padding: 20px;
+	}
+</style>
